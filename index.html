@@ -4,388 +4,241 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Партнёрская программа WinWinBot</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#0d0d0f;
-  --surface:#13131a;
-  --surface2:#1a1a24;
-  --border:rgba(255,255,255,0.08);
-  --text:#f0f0f5;
-  --muted:#8b8b9e;
-  --faint:#4a4a5a;
-  --grad:linear-gradient(135deg,#6d3bff,#a855f7,#06b6d4);
-  --grad2:linear-gradient(135deg,#6d3bff 0%,#a855f7 50%,#ec4899 100%);
-  --green:#22c55e;
-  --gold:#f59e0b;
-  --r:0.75rem;--r2:1.25rem;--r3:2rem;
-}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
-body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
-h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.2}
-a{color:inherit;text-decoration:none}
-
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
-.grad-text{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 14px;border-radius:99px;font-size:13px;font-weight:600;background:rgba(109,59,255,.15);color:#a78bfa;border:1px solid rgba(109,59,255,.3)}
-.badge-green{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.25)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:var(--r);font-size:15px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:inherit}
-.btn-primary{background:var(--grad2);color:#fff;box-shadow:0 0 24px rgba(109,59,255,.4)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 32px rgba(109,59,255,.6)}
-.btn-ghost{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border)}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.btn-lg{padding:18px 40px;font-size:17px;border-radius:var(--r2)}
-.sec-label{text-align:center;margin-bottom:14px}
-.sec-title{text-align:center;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;margin-bottom:14px}
-.sec-sub{text-align:center;color:var(--muted);max-width:560px;margin:0 auto 52px}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;background:rgba(13,13,15,.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700}
-.logo-icon{width:36px;height:36px;background:var(--grad2);border-radius:10px;display:flex;align-items:center;justify-content:center}
-
-/* HERO */
-.hero{padding:160px 0 100px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:800px;height:800px;background:radial-gradient(ellipse,rgba(109,59,255,.2) 0%,transparent 70%);pointer-events:none}
-.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;max-width:820px;margin:0 auto 22px;letter-spacing:-.02em}
-.hero-sub{font-size:clamp(1rem,2vw,1.15rem);color:var(--muted);max-width:560px;margin:0 auto 36px}
-.hero-cta-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.hero-microcopy{margin-top:14px;font-size:13px;color:var(--faint)}
-.hero-stats{display:flex;justify-content:center;gap:48px;margin-top:60px;flex-wrap:wrap;padding-top:48px;border-top:1px solid var(--border)}
-.hero-stat strong{display:block;font-size:2rem;font-weight:700;font-family:'Space Grotesk',sans-serif;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero-stat span{font-size:13px;color:var(--muted)}
-
-/* SEGMENTS */
-.segments{padding:80px 0}
-.seg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.seg-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:32px;transition:all .25s;position:relative;overflow:hidden}
-.seg-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad2);opacity:0;transition:.3s}
-.seg-card:hover{border-color:rgba(109,59,255,.4);transform:translateY(-4px);box-shadow:0 12px 40px rgba(109,59,255,.15)}
-.seg-card:hover::after{opacity:1}
-.seg-icon{width:52px;height:52px;border-radius:14px;background:rgba(109,59,255,.15);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
-.seg-card h3{font-size:1.05rem;font-weight:700;margin-bottom:10px}
-.seg-card p{font-size:14px;color:var(--muted);line-height:1.65}
-.seg-tag{margin-top:14px;font-size:12px;font-weight:600;color:#a78bfa}
-
-/* HOW */
-.how{padding:80px 0;background:var(--surface)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
-.steps::before{content:'';position:absolute;top:36px;left:calc(16% + 36px);right:calc(16% + 36px);height:1px;background:linear-gradient(90deg,transparent,rgba(109,59,255,.5),transparent)}
-.step{text-align:center;padding:0 24px}
-.step-num{width:72px;height:72px;border-radius:50%;background:var(--grad2);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;box-shadow:0 0 30px rgba(109,59,255,.4)}
-.step h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
-.step p{font-size:14px;color:var(--muted)}
-.step-bonus{margin-top:8px;font-size:12px;color:#06b6d4;font-weight:600}
-
-/* LEVELS */
-.levels{padding:80px 0}
-.levels-wrap{border-radius:var(--r2);overflow:hidden;border:1px solid var(--border)}
-.levels-wrap table{width:100%;border-collapse:collapse}
-.levels-wrap th{padding:18px 22px;text-align:left;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--surface2)}
-.levels-wrap td{padding:18px 22px;border-top:1px solid var(--border);font-size:14px;vertical-align:middle}
-.lv-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.95rem}
-.lv-s{color:#60a5fa}.lv-p{color:#a78bfa}
-.lv-t{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.rate{font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700}
-.grace{display:inline-block;background:rgba(34,197,94,.1);color:#4ade80;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}
-.check{color:#4ade80;font-size:16px}.dash{color:var(--faint)}
-.row-hl td{background:rgba(109,59,255,.05)}
-
-/* CALCULATOR */
-.calculator{padding:80px 0;background:var(--surface)}
-.calc-box{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:48px;max-width:880px;margin:0 auto}
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.c-label{font-size:13px;color:var(--muted);margin-bottom:10px;font-weight:500}
-.c-val{font-family:'Space Grotesk',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:14px}
-input[type=range]{width:100%;-webkit-appearance:none;height:6px;border-radius:3px;background:var(--surface2);outline:none;cursor:pointer}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--grad2);cursor:pointer;box-shadow:0 0 8px rgba(109,59,255,.5)}
-.tariff-btns{display:flex;gap:8px;flex-wrap:wrap}
-.t-btn{padding:8px 14px;border-radius:var(--r);border:1px solid var(--border);background:transparent;color:var(--muted);font-size:13px;cursor:pointer;transition:all .2s;font-family:inherit}
-.t-btn.active,.t-btn:hover{background:rgba(109,59,255,.15);border-color:rgba(109,59,255,.5);color:var(--text)}
-.lv-bar{margin-top:12px;background:var(--surface2);border-radius:3px;height:5px;overflow:hidden}
-.lv-fill{height:100%;background:var(--grad2);border-radius:3px;transition:.4s}
-.lv-hint{font-size:12px;color:#06b6d4;margin-top:7px}
-.calc-result{background:var(--surface);border-radius:var(--r2);padding:28px}
-.res-lv-name{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:4px}
-.res-lv-desc{font-size:13px;color:var(--muted);padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px}
-.res-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04)}
-.res-row:last-child{border:none}
-.res-lbl{font-size:13px;color:var(--muted)}
-.res-num{font-family:'Space Grotesk',sans-serif;font-weight:700}
-.res-total{padding-top:16px;text-align:center}
-.res-total-lbl{font-size:13px;color:var(--muted);margin-bottom:4px}
-.res-total-num{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-/* MILESTONES */
-.milestones{padding:80px 0}
-.miles-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.mile-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:28px;text-align:center;transition:all .25s}
-.mile-card:hover{border-color:rgba(245,158,11,.3);box-shadow:0 0 30px rgba(245,158,11,.1)}
-.mile-num{font-family:'Space Grotesk',sans-serif;font-size:2.5rem;font-weight:700;color:var(--gold);margin-bottom:6px}
-.mile-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
-.mile-reward{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);border-radius:var(--r);padding:12px;font-size:13px;font-weight:600;color:#fcd34d}
-.mile-note{margin-top:10px;font-size:12px;color:var(--muted)}
-
-/* PROOF */
-.proof{padding:80px 0;background:var(--surface)}
-.proof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.proof-card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:28px;transition:all .25s}
-.proof-card:hover{border-color:rgba(109,59,255,.3)}
-.proof-q{font-size:15px;line-height:1.7;margin-bottom:20px;font-style:italic}
-.proof-author{display:flex;align-items:center;gap:12px}
-.proof-av{width:44px;height:44px;border-radius:50%;background:var(--grad2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0}
-.proof-name{font-weight:600;font-size:14px}
-.proof-role{font-size:12px;color:var(--muted)}
-.proof-money{margin-left:auto;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#4ade80;font-size:1.05rem}
-
-/* WHY */
-.why{padding:80px 0}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.why-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:22px;transition:all .25s}
-.why-card:hover{border-color:rgba(6,182,212,.3)}
-.why-icon{font-size:26px;margin-bottom:12px}
-.why-card h4{font-size:.9rem;font-weight:700;margin-bottom:7px}
-.why-card p{font-size:13px;color:var(--muted);line-height:1.6}
-
-/* PAYOUTS */
-.payouts{padding:80px 0;background:var(--surface)}
-.pay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.pay-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:22px;display:flex;gap:14px;align-items:flex-start}
-.pay-icon{width:42px;height:42px;border-radius:12px;background:rgba(109,59,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
-.pay-item h4{font-size:.9rem;font-weight:700;margin-bottom:5px}
-.pay-item p{font-size:13px;color:var(--muted);line-height:1.55}
-
-/* FAQ */
-.faq{padding:80px 0}
-.faq-list{max-width:760px;margin:0 auto}
-.faq-item{border-bottom:1px solid var(--border)}
-.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;cursor:pointer;font-weight:600;font-size:15px;gap:16px;transition:color .2s}
-.faq-q:hover{color:#a78bfa}
-.faq-arrow{width:26px;height:26px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .3s}
-.faq-item.open .faq-arrow{transform:rotate(180deg);background:rgba(109,59,255,.2)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;color:var(--muted);font-size:14px;line-height:1.7}
-.faq-item.open .faq-a{max-height:300px;padding-bottom:18px}
-
-/* CTA */
-.cta-final{padding:80px 0}
-.cta-box{background:linear-gradient(135deg,rgba(109,59,255,.12),rgba(168,85,247,.08),rgba(6,182,212,.08));border:1px solid rgba(109,59,255,.25);border-radius:var(--r3);padding:60px 48px;text-align:center;max-width:900px;margin:0 auto;position:relative;overflow:hidden}
-.cta-box::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(109,59,255,.2),transparent 70%);pointer-events:none}
-.cta-box h2{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;margin-bottom:14px}
-.cta-box p{color:var(--muted);max-width:480px;margin:0 auto 32px;font-size:15px}
-.cta-stats{display:flex;gap:40px;justify-content:center;margin-top:40px;flex-wrap:wrap}
-.cta-stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.cta-stat span{font-size:12px;color:var(--muted)}
-
-/* FORM */
-.form-section{padding:0 0 80px}
-.form-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:48px;max-width:700px;margin:0 auto}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.fg{display:flex;flex-direction:column;gap:6px}
-.fg.full{grid-column:1/-1}
-.fg label{font-size:13px;font-weight:600;color:var(--muted)}
-.fg input,.fg select{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;color:var(--text);font-size:14px;font-family:inherit;transition:border-color .2s;outline:none}
-.fg input:focus,.fg select:focus{border-color:rgba(109,59,255,.6)}
-.fg select option{background:var(--bg)}
-.form-after{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px solid var(--border);padding-top:24px;margin-top:24px}
-.af-step{text-align:center}
-.af-num{width:30px;height:30px;border-radius:50%;background:var(--grad2);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
-.af-step h5{font-size:13px;font-weight:600;margin-bottom:4px}
-.af-step p{font-size:12px;color:var(--muted)}
-
-footer{padding:36px 0;border-top:1px solid var(--border);text-align:center;color:var(--faint);font-size:13px}
-
-@media(max-width:768px){
-  .steps{grid-template-columns:1fr;gap:32px}.steps::before{display:none}
-  .calc-grid{grid-template-columns:1fr}
-  .form-grid{grid-template-columns:1fr}.fg.full{grid-column:1}
-  .form-after{grid-template-columns:1fr}
-  .cta-box{padding:36px 20px}
-  .form-box{padding:28px 20px}
-  .calc-box{padding:28px 20px}
-  .hero-stats{gap:28px}
-  nav .btn-ghost{display:none}
-}
+  body { font-family: 'Inter', sans-serif; }
+  .gradient-text { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .gradient-bg { background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899); }
+  .gradient-border { border: 1px solid transparent; background-clip: padding-box; position: relative; }
+  .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+  .glass-dark { background: rgba(0,0,0,0.3); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.08); }
+  .hover-card { transition: all 0.3s ease; }
+  .hover-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(139,92,246,0.2); border-color: rgba(139,92,246,0.4) !important; }
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); outline: none; cursor: pointer; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); cursor: pointer; box-shadow: 0 0 10px rgba(139,92,246,0.5); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+  .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 16px; }
+  .faq-arrow { transition: transform 0.3s; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+  html { scroll-behavior: smooth; }
+  select option { background: #1e1b4b; }
 </style>
 </head>
-<body>
+<body class="bg-gray-950 text-white overflow-x-hidden">
 
-<nav>
-  <div class="container nav-inner">
-    <div class="logo">
-      <div class="logo-icon">
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 glass-dark">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 gradient-bg rounded-xl flex items-center justify-center">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
-      WinWinBot
+      <span class="font-bold text-lg">WinWinBot</span>
     </div>
-    <div style="display:flex;gap:12px;align-items:center">
-      <a href="#faq" class="btn btn-ghost" style="padding:9px 18px;font-size:13px">FAQ</a>
-      <a href="#form" class="btn btn-primary" style="padding:9px 18px;font-size:13px">Стать партнёром</a>
+    <div class="flex items-center gap-3">
+      <a href="#faq" class="hidden md:block text-sm text-gray-400 hover:text-white transition px-4 py-2 rounded-xl hover:bg-white/5">FAQ</a>
+      <a href="#form" class="gradient-bg text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:opacity-90 transition hover:scale-105">Стать партнёром</a>
     </div>
   </div>
 </nav>
 
-<!-- 1. HERO -->
-<section class="hero">
-  <div class="container">
-    <div style="margin-bottom:22px"><span class="badge">✦ Партнёрская программа</span></div>
-    <h1>Зарабатывай до <span class="grad-text">35%</span> с каждой подписки — рекомендуй WinWinBot</h1>
-    <p class="hero-sub">Два уровня дохода. Белые выплаты на ИП, ООО или самозанятость. Реферал закреплён за тобой на срок до 1,5 лет.</p>
-    <div class="hero-cta-group">
-      <a href="#form" class="btn btn-primary btn-lg">Стать партнёром</a>
-      <a href="#levels" class="btn btn-ghost btn-lg">Условия программы</a>
+<!-- HERO -->
+<section class="pt-40 pb-24 text-center relative overflow-hidden">
+  <div class="absolute inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-gradient-to-b from-violet-600/20 to-transparent rounded-full blur-3xl"></div>
+    <div class="absolute top-20 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute top-20 left-0 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl"></div>
+  </div>
+  <div class="max-w-5xl mx-auto px-6 relative">
+    <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm font-semibold text-violet-300 mb-8">
+      <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+      Партнёрская программа · Приём заявок открыт
     </div>
-    <p class="hero-microcopy">Регистрация бесплатна · Выплаты автоматически с 1 по 10 число</p>
-    <div class="hero-stats">
-      <div class="hero-stat"><strong>до 35%</strong><span>комиссия с оплат</span></div>
-      <div class="hero-stat"><strong>+10%</strong><span>второй уровень</span></div>
-      <div class="hero-stat"><strong>1,5 года</strong><span>закрепление реферала</span></div>
-      <div class="hero-stat"><strong>белые</strong><span>выплаты на р/с</span></div>
+    <h1 class="text-5xl md:text-6xl font-black mb-6 leading-tight">
+      Зарабатывай до <span class="gradient-text">35%</span><br>с каждой подписки
+    </h1>
+    <p class="text-xl text-gray-400 max-w-2xl mx-auto mb-10">Два уровня дохода. Белые выплаты на ИП, ООО или самозанятость. Реферал закреплён за тобой на срок до 1,5 лет.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center mb-4">
+      <a href="#form" class="gradient-bg text-white font-bold text-lg px-10 py-4 rounded-2xl hover:opacity-90 transition hover:scale-105 shadow-2xl shadow-violet-500/30">Стать партнёром</a>
+      <a href="#levels" class="glass text-white font-semibold text-lg px-10 py-4 rounded-2xl hover:bg-white/10 transition">Условия программы</a>
+    </div>
+    <p class="text-sm text-gray-600">Регистрация бесплатна · Выплаты автоматически с 1 по 10 число</p>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-12 border-t border-white/10">
+      <div><div class="text-3xl font-black gradient-text">до 35%</div><div class="text-sm text-gray-500 mt-1">комиссия с оплат</div></div>
+      <div><div class="text-3xl font-black gradient-text">+10%</div><div class="text-sm text-gray-500 mt-1">второй уровень</div></div>
+      <div><div class="text-3xl font-black gradient-text">1,5 года</div><div class="text-sm text-gray-500 mt-1">закрепление реферала</div></div>
+      <div><div class="text-3xl font-black gradient-text">белые</div><div class="text-sm text-gray-500 mt-1">выплаты на р/с</div></div>
     </div>
   </div>
 </section>
 
-<!-- 2. ДЛЯ КОГО -->
-<section class="segments" id="for-who">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Для кого</span></div>
-    <h2 class="sec-title">Найди себя — и свою выгоду</h2>
-    <p class="sec-sub">Неважно, есть ли у тебя бизнес, блог или просто хороший круг общения</p>
-    <div class="seg-grid">
-      <div class="seg-card">
-        <div class="seg-icon">⚙️</div>
-        <h3>Интеграторы, агентства, SMM</h3>
-        <p>Настраиваешь чат-боты клиентам? Подключай их к WinWinBot и зарабатывай до 35% с каждой оплаты + 10% со второго уровня. ТОП-партнёрам передаём лидов через Витрину интеграторов.</p>
-        <div class="seg-tag">→ До 35% + лиды от WinWinBot</div>
-      </div>
-      <div class="seg-card">
-        <div class="seg-icon">📢</div>
-        <h3>Блогеры, онлайн-школы, лидеры мнений</h3>
-        <p>Один пост — годы пассивного дохода. Реферал закреплён за тобой до 1,5 лет. С уровня «Продвинутый» — ещё и % с рефералов твоих партнёров.</p>
-        <div class="seg-tag">→ Пассивный доход на годы</div>
-      </div>
-      <div class="seg-card">
-        <div class="seg-icon">👤</div>
-        <h3>Активные пользователи</h3>
-        <p>Используешь WinWinBot сам? Делись ссылкой с коллегами. Нет ИП? Оформи самозанятость за 5 минут — и выводи деньги на карту.</p>
-        <div class="seg-tag">→ Бонусы или деньги — выбираешь сам</div>
-      </div>
+<!-- ДЛЯ КОГО -->
+<section class="py-20 px-6" id="for-who">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Для кого</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Выбери свой путь — и начни зарабатывать</h2>
+      <p class="text-gray-400 max-w-lg mx-auto">Неважно, есть ли у тебя бизнес, блог или просто хороший круг общения</p>
     </div>
-  </div>
-</section>
-
-<!-- 3. КАК РАБОТАЕТ -->
-<section class="how" id="how">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Как работает</span></div>
-    <h2 class="sec-title">Три шага до первых выплат</h2>
-    <p class="sec-sub">От регистрации до дохода — без лишних сложностей</p>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h3>Регистрируешься</h3>
-        <p>Заполняешь анкету. Менеджер активирует партнёрский кабинет и выдаёт личную ссылку.</p>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10">
+        <div class="text-4xl mb-5">⚙️</div>
+        <h3 class="text-xl font-bold mb-3">Интеграторы, агентства, SMM</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Настраиваешь чат-боты клиентам? Подключай к WinWinBot — зарабатывай до 35% с каждой оплаты + 10% со второго уровня. ТОП-партнёрам передаём лидов через Витрину.</p>
+        <div class="mt-5 text-violet-400 text-sm font-semibold">→ До 35% + лиды от WinWinBot</div>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h3>Делишься ссылкой</h3>
-        <p>Реферал закрепляется автоматически. Клиент получает скидку 10% на любой тариф.</p>
-        <div class="step-bonus">🎁 Клиенту — скидка 10%</div>
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10">
+        <div class="text-4xl mb-5">📢</div>
+        <h3 class="text-xl font-bold mb-3">Блогеры, онлайн-школы, лидеры мнений</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Один пост — годы пассивного дохода. Реферал закреплён за тобой до 1,5 лет. С уровня «Продвинутый» — ещё и % с рефералов твоих партнёров.</p>
+        <div class="mt-5 text-violet-400 text-sm font-semibold">→ Пассивный доход на годы</div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h3>Получаешь выплаты</h3>
-        <p>Комиссия начисляется с каждой оплаты. Вывод с 1 по 10 число на ИП, ООО или самозанятость.</p>
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10">
+        <div class="text-4xl mb-5">👤</div>
+        <h3 class="text-xl font-bold mb-3">Активные пользователи</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Используешь WinWinBot сам? Делись ссылкой с коллегами. Нет ИП? Оформи самозанятость за 5 минут и выводи деньги на карту.</p>
+        <div class="mt-5 text-violet-400 text-sm font-semibold">→ Старт без ИП за 5 минут</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. УРОВНИ -->
-<section class="levels" id="levels">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Уровни</span></div>
-    <h2 class="sec-title">Чем больше клиентов — тем выше процент</h2>
-    <p class="sec-sub">Три уровня с прозрачными условиями. Грейс-период защищает твой уровень при временном падении</p>
-    <div class="levels-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Уровень</th><th>Рефералов</th><th>Комиссия 1 ур.</th><th>Комиссия 2 ур.</th><th>Закрепление</th><th>Грейс-период</th><th>Витрина</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="lv-name lv-s">🟢 СТАРТ</span></td>
-            <td>1 – 9</td>
-            <td><span class="rate lv-s">25%</span></td>
-            <td><span class="dash">—</span></td>
-            <td>6 месяцев</td>
-            <td><span class="dash">—</span></td>
-            <td><span class="dash">—</span></td>
-          </tr>
-          <tr class="row-hl">
-            <td><span class="lv-name lv-p">🔵 ПРОДВИНУТЫЙ</span></td>
-            <td>10 – 19</td>
-            <td><span class="rate lv-p">30%</span></td>
-            <td><span class="rate" style="font-size:1rem;color:#a78bfa">+10%</span></td>
-            <td>1 год</td>
-            <td><span class="grace">2 мес. (порог &lt;7)</span></td>
-            <td><span class="dash">—</span></td>
-          </tr>
-          <tr>
-            <td><span class="lv-name lv-t">🏆 ТОП-ПАРТНЁР</span></td>
-            <td>20+</td>
-            <td><span class="rate lv-t">35%</span></td>
-            <td><span class="rate" style="font-size:1rem;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">+10%</span></td>
-            <td>1,5 года</td>
-            <td><span class="grace">2 мес. (порог &lt;14)</span></td>
-            <td><span class="check">✓</span></td>
-          </tr>
-        </tbody>
-      </table>
+<!-- КАК РАБОТАЕТ -->
+<section class="py-20 px-6 bg-white/[0.02]" id="how">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Как работает</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Три шага до первых выплат</h2>
+      <p class="text-gray-400">От регистрации до дохода — без лишних сложностей</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 relative">
+      <div class="hidden md:block absolute top-10 left-[calc(16%+44px)] right-[calc(16%+44px)] h-px bg-gradient-to-r from-transparent via-violet-500/40 to-transparent"></div>
+      <div class="text-center">
+        <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-black shadow-2xl shadow-violet-500/30">1</div>
+        <h3 class="text-lg font-bold mb-3">Регистрируешься</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Заполняешь анкету. Менеджер активирует партнёрский кабинет и выдаёт личную ссылку.</p>
+      </div>
+      <div class="text-center">
+        <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-black shadow-2xl shadow-violet-500/30">2</div>
+        <h3 class="text-lg font-bold mb-3">Делишься ссылкой</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Реферал закрепляется автоматически. Клиент получает скидку 10% на любой тариф.</p>
+        <div class="mt-3 text-cyan-400 text-xs font-semibold">🎁 Клиенту — скидка 10%</div>
+      </div>
+      <div class="text-center">
+        <div class="w-20 h-20 gradient-bg rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-black shadow-2xl shadow-violet-500/30">3</div>
+        <h3 class="text-lg font-bold mb-3">Получаешь выплаты</h3>
+        <p class="text-gray-400 text-sm leading-relaxed">Комиссия начисляется с каждой оплаты. Вывод с 1 по 10 число на ИП, ООО или самозанятость.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 5. КАЛЬКУЛЯТОР -->
-<section class="calculator" id="calculator">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Калькулятор</span></div>
-    <h2 class="sec-title">Посчитай свой доход</h2>
-    <p class="sec-sub">Укажи количество клиентов и средний тариф — увидишь реальные цифры</p>
-    <div class="calc-box">
-      <div class="calc-grid">
+<!-- УРОВНИ -->
+<section class="py-20 px-6" id="levels">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Уровни</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Чем больше клиентов — тем выше процент</h2>
+      <p class="text-gray-400 max-w-lg mx-auto">Три уровня с прозрачными условиями. Грейс-период защищает твой уровень при временном падении</p>
+    </div>
+    <div class="glass rounded-3xl overflow-hidden border border-white/10">
+      <div class="overflow-x-auto">
+        <table class="w-full">
+          <thead>
+            <tr class="bg-white/5 text-gray-500 text-xs uppercase tracking-wider">
+              <th class="text-left px-6 py-5">Уровень</th>
+              <th class="text-left px-6 py-5">Рефералов</th>
+              <th class="text-left px-6 py-5">Комиссия 1 ур.</th>
+              <th class="text-left px-6 py-5">Комиссия 2 ур.</th>
+              <th class="text-left px-6 py-5">Закрепление</th>
+              <th class="text-left px-6 py-5">Грейс-период</th>
+              <th class="text-left px-6 py-5">Витрина</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-white/5 hover:bg-white/[0.02] transition">
+              <td class="px-6 py-5 font-bold text-blue-400">🟢 СТАРТ</td>
+              <td class="px-6 py-5 text-gray-300">1 – 9</td>
+              <td class="px-6 py-5"><span class="text-2xl font-black text-blue-400">25%</span></td>
+              <td class="px-6 py-5 text-gray-600">—</td>
+              <td class="px-6 py-5 text-gray-300">6 месяцев</td>
+              <td class="px-6 py-5 text-gray-600">—</td>
+              <td class="px-6 py-5 text-gray-600">—</td>
+            </tr>
+            <tr class="border-t border-white/5 bg-violet-500/5 hover:bg-violet-500/10 transition">
+              <td class="px-6 py-5 font-bold text-violet-400">🔵 ПРОДВИНУТЫЙ</td>
+              <td class="px-6 py-5 text-gray-300">10 – 19</td>
+              <td class="px-6 py-5"><span class="text-2xl font-black text-violet-400">30%</span></td>
+              <td class="px-6 py-5"><span class="text-lg font-bold text-violet-400">+10%</span></td>
+              <td class="px-6 py-5 text-gray-300">1 год</td>
+              <td class="px-6 py-5"><span class="bg-green-500/10 text-green-400 text-xs font-semibold px-3 py-1 rounded-full">2 мес. (порог &lt;7)</span></td>
+              <td class="px-6 py-5 text-gray-600">—</td>
+            </tr>
+            <tr class="border-t border-white/5 hover:bg-white/[0.02] transition">
+              <td class="px-6 py-5 font-bold"><span class="gradient-text">🏆 ТОП-ПАРТНЁР</span></td>
+              <td class="px-6 py-5 text-gray-300">20+</td>
+              <td class="px-6 py-5"><span class="text-2xl font-black gradient-text">35%</span></td>
+              <td class="px-6 py-5"><span class="text-lg font-bold gradient-text">+10%</span></td>
+              <td class="px-6 py-5 text-gray-300">1,5 года</td>
+              <td class="px-6 py-5"><span class="bg-green-500/10 text-green-400 text-xs font-semibold px-3 py-1 rounded-full">2 мес. (порог &lt;14)</span></td>
+              <td class="px-6 py-5 text-green-400 font-bold">✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+<section class="py-20 px-6 bg-white/[0.02]" id="calculator">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Калькулятор</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Посчитай свой доход</h2>
+      <p class="text-gray-400">Укажи количество клиентов и средний тариф — увидишь реальные цифры</p>
+    </div>
+    <div class="glass rounded-3xl p-8 md:p-12 border border-white/10">
+      <div class="grid md:grid-cols-2 gap-10">
         <div>
-          <div style="margin-bottom:30px">
-            <div class="c-label">Количество клиентов в месяц</div>
-            <div class="c-val" id="c-val">5 клиентов</div>
-            <input type="range" id="c-range" min="1" max="50" value="5">
-            <div class="lv-bar"><div class="lv-fill" id="lv-fill" style="width:50%"></div></div>
-            <div class="lv-hint" id="lv-hint">5 клиентов до уровня ПРОДВИНУТЫЙ</div>
+          <div class="mb-8">
+            <div class="text-sm text-gray-400 font-medium mb-2">Количество клиентов в месяц</div>
+            <div class="text-3xl font-black mb-4" id="c-val">5 клиентов</div>
+            <input type="range" id="c-range" min="1" max="50" value="5" class="w-full">
+            <div class="mt-3 h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div id="lv-fill" class="h-full gradient-bg rounded-full transition-all duration-500" style="width:50%"></div>
+            </div>
+            <div class="text-cyan-400 text-xs font-semibold mt-2" id="lv-hint">5 клиентов до уровня ПРОДВИНУТЫЙ</div>
           </div>
           <div>
-            <div class="c-label">Средний тариф клиента (₽/мес)</div>
-            <div class="tariff-btns" id="t-btns">
-              <button class="t-btn" data-v="2500">2 500 ₽</button>
-              <button class="t-btn active" data-v="5000">5 000 ₽</button>
-              <button class="t-btn" data-v="10000">10 000 ₽</button>
-              <button class="t-btn" data-v="20000">20 000 ₽</button>
+            <div class="text-sm text-gray-400 font-medium mb-3">Средний тариф клиента (₽/мес)</div>
+            <div class="flex flex-wrap gap-2" id="t-btns">
+              <button class="t-btn px-4 py-2 rounded-xl border border-white/10 text-gray-400 text-sm hover:border-violet-500/50 hover:text-white transition" data-v="2500">2 500 ₽</button>
+              <button class="t-btn px-4 py-2 rounded-xl border border-violet-500/50 bg-violet-500/10 text-white text-sm transition active" data-v="5000">5 000 ₽</button>
+              <button class="t-btn px-4 py-2 rounded-xl border border-white/10 text-gray-400 text-sm hover:border-violet-500/50 hover:text-white transition" data-v="10000">10 000 ₽</button>
+              <button class="t-btn px-4 py-2 rounded-xl border border-white/10 text-gray-400 text-sm hover:border-violet-500/50 hover:text-white transition" data-v="20000">20 000 ₽</button>
             </div>
           </div>
         </div>
-        <div class="calc-result">
-          <div class="res-lv-name" id="r-lv-name">🟢 СТАРТ</div>
-          <div class="res-lv-desc" id="r-lv-desc">1–9 рефералов · 25%</div>
-          <div class="res-row"><span class="res-lbl">Комиссия 1 уровень</span><span class="res-num" id="r-l1">—</span></div>
-          <div class="res-row"><span class="res-lbl">Доход 2 уровень</span><span class="res-num" id="r-l2" style="color:var(--faint)">—</span></div>
-          <div class="res-row"><span class="res-lbl">Годовой пассив</span><span class="res-num" id="r-yr">—</span></div>
-          <div class="res-total">
-            <div class="res-total-lbl">Ежемесячный доход</div>
-            <div class="res-total-num" id="r-tot">—</div>
+        <div class="glass-dark rounded-2xl p-6 border border-white/10">
+          <div class="font-bold text-lg mb-1" id="r-lv-name">🟢 СТАРТ</div>
+          <div class="text-sm text-gray-500 pb-4 border-b border-white/10 mb-4" id="r-lv-desc">1–9 рефералов · 25%</div>
+          <div class="flex justify-between items-center py-2.5 border-b border-white/5">
+            <span class="text-sm text-gray-400">Комиссия 1 уровень</span>
+            <span class="font-bold" id="r-l1">—</span>
+          </div>
+          <div class="flex justify-between items-center py-2.5 border-b border-white/5">
+            <span class="text-sm text-gray-400">Доход 2 уровень</span>
+            <span class="font-bold text-gray-600" id="r-l2">—</span>
+          </div>
+          <div class="flex justify-between items-center py-2.5">
+            <span class="text-sm text-gray-400">Годовой пассив</span>
+            <span class="font-bold" id="r-yr">—</span>
+          </div>
+          <div class="mt-4 pt-4 border-t border-white/10 text-center">
+            <div class="text-sm text-gray-500 mb-1">Ежемесячный доход</div>
+            <div class="text-4xl font-black gradient-text" id="r-tot">—</div>
           </div>
         </div>
       </div>
@@ -393,169 +246,212 @@ footer{padding:36px 0;border-top:1px solid var(--border);text-align:center;color
   </div>
 </section>
 
-<!-- 6. ВЕХИ -->
-<section class="milestones" id="milestones">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Вехи и награды</span></div>
-    <h2 class="sec-title">Дополнительные бонусы за результат</h2>
-    <p class="sec-sub">Сверх комиссии — ценные призы, статус и закрытые возможности</p>
-    <div class="miles-grid">
-      <div class="mile-card">
-        <div class="mile-num">30</div>
-        <div class="mile-sub">годовых подписок</div>
-        <div class="mile-reward">3 мес. тарифа «Профессиональный» бесплатно</div>
+<!-- ВЕХИ -->
+<section class="py-20 px-6" id="milestones">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Вехи и награды</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Дополнительные бонусы за результат</h2>
+      <p class="text-gray-400">Сверх комиссии — призы, статус и закрытые возможности</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10 text-center">
+        <div class="text-5xl font-black text-yellow-400 mb-2">30</div>
+        <div class="text-sm text-gray-500 mb-5">годовых подписок</div>
+        <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-2xl p-4 text-yellow-300 text-sm font-semibold">3 мес. тарифа «Профессиональный» бесплатно</div>
       </div>
-      <div class="mile-card">
-        <div class="mile-num">150</div>
-        <div class="mile-sub">годовых подписок</div>
-        <div class="mile-reward">6 мес. тарифа + размещение на Витрине интеграторов</div>
-        <div class="mile-note">Лиды от WinWinBot напрямую</div>
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10 text-center">
+        <div class="text-5xl font-black text-yellow-400 mb-2">150</div>
+        <div class="text-sm text-gray-500 mb-5">годовых подписок</div>
+        <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-2xl p-4 text-yellow-300 text-sm font-semibold">6 мес. тарифа + размещение на Витрине интеграторов</div>
+        <div class="text-xs text-gray-500 mt-3">Лиды от WinWinBot напрямую</div>
       </div>
-      <div class="mile-card">
-        <div class="mile-num">300</div>
-        <div class="mile-sub">годовых подписок</div>
-        <div class="mile-reward">1 год тарифа + эксклюзивный мерч + Zoom с CEO</div>
-        <div class="mile-note">🎖 Мерч нельзя купить — только заработать</div>
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10 text-center">
+        <div class="text-5xl font-black text-yellow-400 mb-2">300</div>
+        <div class="text-sm text-gray-500 mb-5">годовых подписок</div>
+        <div class="bg-yellow-500/10 border border-yellow-500/20 rounded-2xl p-4 text-yellow-300 text-sm font-semibold">1 год тарифа + эксклюзивный мерч + Zoom с CEO</div>
+        <div class="text-xs text-gray-500 mt-3">🎖 Мерч нельзя купить — только заработать</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7. КЕЙСЫ -->
-<section class="proof" id="cases">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Партнёры</span></div>
-    <h2 class="sec-title">Уже зарабатывают</h2>
-    <p class="sec-sub">Реальные партнёры, реальные результаты</p>
-    <div class="proof-grid">
-      <div class="proof-card">
-        <p class="proof-q">«Подключил первых 3 клиентов за неделю. Теперь стабильный пассивный доход с продлений.»</p>
-        <div class="proof-author">
-          <div class="proof-av">А</div>
-          <div><div class="proof-name">Алексей К.</div><div class="proof-role">Интегратор</div></div>
-          <div class="proof-money">+18 750 ₽</div>
+<!-- КЕЙСЫ -->
+<section class="py-20 px-6 bg-white/[0.02]" id="cases">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Партнёры</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Уже зарабатывают</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10">
+        <p class="text-gray-300 italic leading-relaxed mb-6">«Подключил первых 3 клиентов за неделю. Теперь стабильный пассивный доход с продлений.»</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 gradient-bg rounded-full flex items-center justify-center font-bold flex-shrink-0">А</div>
+          <div><div class="font-semibold text-sm">Алексей К.</div><div class="text-xs text-gray-500">Интегратор</div></div>
+          <div class="ml-auto text-green-400 font-bold">+18 750 ₽</div>
         </div>
       </div>
-      <div class="proof-card">
-        <p class="proof-q">«Один пост дал 7 регистраций. Теперь получаю процент с двух уровней каждый месяц.»</p>
-        <div class="proof-author">
-          <div class="proof-av">М</div>
-          <div><div class="proof-name">Марина Д.</div><div class="proof-role">Блогер</div></div>
-          <div class="proof-money">+42 000 ₽</div>
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10">
+        <p class="text-gray-300 italic leading-relaxed mb-6">«Один пост дал 7 регистраций. Теперь получаю процент с двух уровней каждый месяц.»</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 gradient-bg rounded-full flex items-center justify-center font-bold flex-shrink-0">М</div>
+          <div><div class="font-semibold text-sm">Марина Д.</div><div class="text-xs text-gray-500">Блогер</div></div>
+          <div class="ml-auto text-green-400 font-bold">+42 000 ₽</div>
         </div>
       </div>
-      <div class="proof-card">
-        <p class="proof-q">«Перевёл клиентов агентства на WinWinBot, достиг ТОП-уровня за 2 месяца.»</p>
-        <div class="proof-author">
-          <div class="proof-av">С</div>
-          <div><div class="proof-name">Сергей В.</div><div class="proof-role">SMM-агентство</div></div>
-          <div class="proof-money">+87 500 ₽/мес</div>
+      <div class="glass rounded-3xl p-8 hover-card border border-white/10">
+        <p class="text-gray-300 italic leading-relaxed mb-6">«Перевёл клиентов агентства на WinWinBot, достиг ТОП-уровня за 2 месяца.»</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 gradient-bg rounded-full flex items-center justify-center font-bold flex-shrink-0">С</div>
+          <div><div class="font-semibold text-sm">Сергей В.</div><div class="text-xs text-gray-500">SMM-агентство</div></div>
+          <div class="ml-auto text-green-400 font-bold">+87 500 ₽</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 8. ПОЧЕМУ ЛЕГКО ПРОДАВАТЬ -->
-<section class="why" id="why">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Продукт</span></div>
-    <h2 class="sec-title">Почему WinWinBot легко рекомендовать</h2>
-    <p class="sec-sub">Ты рекомендуешь решение, которое реально работает — продукт продаёт себя сам</p>
-    <div class="why-grid">
-      <div class="why-card"><div class="why-icon">⚡</div><h4>Запуск за 30 минут</h4><p>Готовые шаблоны и автоворонки без помощи техспеца.</p></div>
-      <div class="why-card"><div class="why-icon">🔗</div><h4>Интеграции</h4><p>amoCRM, Bitrix24, GetCourse, YCLIENTS — без поломки процессов.</p></div>
-      <div class="why-card"><div class="why-icon">💬</div><h4>Telegram, WhatsApp, VK</h4><p>Все каналы в одном кабинете. Результат — сразу.</p></div>
-      <div class="why-card"><div class="why-icon">📊</div><h4>Аналитика</h4><p>Каждый клик и оплата — в реальном времени.</p></div>
-      <div class="why-card"><div class="why-icon">🛡️</div><h4>99,9% аптайм</h4><p>Поддержка 24/7, регулярные обновления.</p></div>
-      <div class="why-card"><div class="why-icon">🎁</div><h4>Бонус клиенту</h4><p>По твоей ссылке — скидка 10%. Тебе легче продавать.</p></div>
+<!-- ПОЧЕМУ ЛЕГКО ПРОДАВАТЬ -->
+<section class="py-20 px-6" id="why">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Продукт</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Почему WinWinBot легко рекомендовать</h2>
+      <p class="text-gray-400">Ты рекомендуешь решение, которое реально работает</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl p-6 hover-card border border-white/10"><div class="text-3xl mb-3">⚡</div><h4 class="font-bold mb-2">Запуск за 30 минут</h4><p class="text-gray-400 text-sm">Готовые шаблоны без технаря.</p></div>
+      <div class="glass rounded-2xl p-6 hover-card border border-white/10"><div class="text-3xl mb-3">🔗</div><h4 class="font-bold mb-2">Интеграции</h4><p class="text-gray-400 text-sm">amoCRM, Bitrix24, GetCourse, YCLIENTS.</p></div>
+      <div class="glass rounded-2xl p-6 hover-card border border-white/10"><div class="text-3xl mb-3">💬</div><h4 class="font-bold mb-2">Telegram, WhatsApp, VK</h4><p class="text-gray-400 text-sm">Все каналы в одном кабинете.</p></div>
+      <div class="glass rounded-2xl p-6 hover-card border border-white/10"><div class="text-3xl mb-3">📊</div><h4 class="font-bold mb-2">Аналитика</h4><p class="text-gray-400 text-sm">Каждый клик и оплата в реальном времени.</p></div>
+      <div class="glass rounded-2xl p-6 hover-card border border-white/10"><div class="text-3xl mb-3">🛡️</div><h4 class="font-bold mb-2">99,9% аптайм</h4><p class="text-gray-400 text-sm">Поддержка 24/7, регулярные обновления.</p></div>
+      <div class="glass rounded-2xl p-6 hover-card border border-white/10"><div class="text-3xl mb-3">🎁</div><h4 class="font-bold mb-2">Бонус клиенту</h4><p class="text-gray-400 text-sm">Скидка 10% по твоей ссылке.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 9. ВЫПЛАТЫ -->
-<section class="payouts" id="payouts">
-  <div class="container">
-    <div class="sec-label"><span class="badge">Выплаты</span></div>
-    <h2 class="sec-title">Деньги приходят прозрачно и вовремя</h2>
-    <p class="sec-sub">Никаких серых схем — полная автоматизация и белая бухгалтерия</p>
-    <div class="pay-grid">
-      <div class="pay-item"><div class="pay-icon">📅</div><div><h4>С 1 по 10 число</h4><p>Выплаты в начале месяца за прошлый расчётный период.</p></div></div>
-      <div class="pay-item"><div class="pay-icon">🏦</div><div><h4>ООО / ИП / Самозанятые</h4><p>Автоматический Акт через ЭДО (Диадок/СБИС). Самозанятые — чек в «Мой налог».</p></div></div>
-      <div class="pay-item"><div class="pay-icon">🔒</div><div><h4>Холд 14 дней</h4><p>Если клиент вернул деньги в первые 14 дней — комиссия за заказ обнуляется. Уже выплаченное — твоё.</p></div></div>
-      <div class="pay-item"><div class="pay-icon">⚙️</div><div><h4>Полная автоматизация</h4><p>Комиссия начисляется без ручных проверок с каждой оплаты реферала.</p></div></div>
+<!-- ВЫПЛАТЫ -->
+<section class="py-20 px-6 bg-white/[0.02]" id="payouts">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">Выплаты</span>
+      <h2 class="text-4xl font-black mt-6 mb-4">Деньги приходят прозрачно и вовремя</h2>
+    </div>
+    <div class="grid md:grid-cols-4 gap-5">
+      <div class="glass rounded-2xl p-6 border border-white/10"><div class="text-3xl mb-3">📅</div><h4 class="font-bold mb-2">С 1 по 10 число</h4><p class="text-gray-400 text-sm">Выплаты в начале месяца за прошлый период.</p></div>
+      <div class="glass rounded-2xl p-6 border border-white/10"><div class="text-3xl mb-3">🏦</div><h4 class="font-bold mb-2">ООО / ИП / Самозанятые</h4><p class="text-gray-400 text-sm">Автоматический Акт через ЭДО (Диадок/СБИС).</p></div>
+      <div class="glass rounded-2xl p-6 border border-white/10"><div class="text-3xl mb-3">🔒</div><h4 class="font-bold mb-2">Холд 14 дней</h4><p class="text-gray-400 text-sm">Если клиент вернул деньги — комиссия обнуляется. Уже выплаченное — твоё.</p></div>
+      <div class="glass rounded-2xl p-6 border border-white/10"><div class="text-3xl mb-3">⚙️</div><h4 class="font-bold mb-2">Автоматизация</h4><p class="text-gray-400 text-sm">Комиссия начисляется без ручных проверок.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 10. FAQ -->
-<section class="faq" id="faq">
-  <div class="container">
-    <div class="sec-label"><span class="badge">FAQ</span></div>
-    <h2 class="sec-title" style="margin-bottom:48px">Частые вопросы</h2>
-    <div class="faq-list" id="faq-list">
-      <div class="faq-item">
-        <div class="faq-q">Как зарегистрировать клиента по своей ссылке?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">Поделись партнёрской ссылкой — клиент закрепляется за тобой автоматически после регистрации. Никаких дополнительных действий не нужно.</div>
+<!-- FAQ -->
+<section class="py-20 px-6" id="faq">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="glass text-violet-300 text-sm font-semibold px-4 py-2 rounded-full">FAQ</span>
+      <h2 class="text-4xl font-black mt-6">Частые вопросы</h2>
+    </div>
+    <div id="faq-list" class="space-y-0 divide-y divide-white/10">
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Как зарегистрировать клиента по своей ссылке?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">Поделись партнёрской ссылкой — клиент закрепляется за тобой автоматически после регистрации.</div>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">Что будет, если клиент перестал платить?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">Начисление комиссии прекращается, но ранее выплаченные суммы не возвращаются. Клиент просто перестаёт считаться активным рефералом.</div>
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Что будет, если клиент перестал платить?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">Начисление прекращается, но ранее выплаченные суммы не возвращаются.</div>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">Могу ли я стать партнёром без ИП?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">Да. Можешь оплачивать тарифы WinWinBot бонусами от комиссии. Для вывода деньгами — оформи самозанятость через приложение за 5 минут.</div>
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Могу ли я стать партнёром без ИП?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">Да. Можешь оплачивать тарифы WinWinBot бонусами. Для вывода деньгами — оформи самозанятость за 5 минут.</div>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">Когда и как приходят выплаты?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">С 1 по 10 число следующего месяца. Для бизнеса — Акт через ЭДО автоматически. Самозанятые пробивают чек в «Мой налог» и загружают ссылку.</div>
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Когда и как приходят выплаты?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">С 1 по 10 число. Бизнес — Акт через ЭДО. Самозанятые — чек в «Мой налог».</div>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">Что такое второй уровень и когда он включается?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">С уровня «Продвинутый» (10+ рефералов) ты получаешь 10% с оплат рефералов, которых привлёк твой реферал. Пассивный доход второго порядка.</div>
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Что такое второй уровень?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">С уровня «Продвинутый» (10+ рефералов) ты получаешь 10% с оплат рефералов, которых привлёк твой реферал.</div>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">Можно ли потерять уровень при падении клиентов?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">При падении ниже порога — 2 месяца грейс-периода без потери ставки. Для «Продвинутый» порог — менее 7 рефералов, для «ТОП» — менее 14.</div>
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Можно ли потерять уровень при падении клиентов?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">При падении ниже порога — 2 месяца грейс-периода. Для «Продвинутый» порог &lt;7, для «ТОП» &lt;14.</div>
       </div>
-      <div class="faq-item">
-        <div class="faq-q">Как попасть на Витрину интеграторов?<span class="faq-arrow"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></span></div>
-        <div class="faq-a">Витрина доступна для ТОП-партнёров (20+ рефералов) и тех, кто достиг 150 годовых подписок. Твой профиль увидят клиенты WinWinBot, ищущие интегратора.</div>
+      <div class="faq-item py-1">
+        <div class="faq-q flex justify-between items-center py-5 cursor-pointer hover:text-violet-300 transition font-semibold">
+          Как попасть на Витрину интеграторов?
+          <svg class="faq-arrow w-5 h-5 text-gray-500 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="faq-answer text-gray-400 text-sm leading-relaxed">Для ТОП-партнёров (20+ рефералов) и тех, кто достиг 150 годовых подписок.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11. CTA + ФОРМА -->
-<section class="cta-final">
-  <div class="container">
-    <div class="cta-box">
-      <span class="badge badge-green" style="margin-bottom:18px">🟢 Приём заявок открыт</span>
-      <h2>Готов зарабатывать вместе с WinWinBot?</h2>
-      <p>Заполни анкету — персональный менеджер активирует твой партнёрский кабинет</p>
-      <a href="#form" class="btn btn-primary btn-lg">Стать партнёром сейчас</a>
-      <div class="cta-stats">
-        <div class="cta-stat"><strong>до 35%</strong><span>с каждой оплаты</span></div>
-        <div class="cta-stat"><strong>+10%</strong><span>второй уровень</span></div>
-        <div class="cta-stat"><strong>белые</strong><span>выплаты</span></div>
-        <div class="cta-stat"><strong>бесплатно</strong><span>регистрация</span></div>
+<!-- CTA -->
+<section class="py-20 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="relative rounded-3xl overflow-hidden border border-violet-500/20 p-16 text-center" style="background: linear-gradient(135deg, rgba(109,40,217,0.15), rgba(139,92,246,0.1), rgba(6,182,212,0.08))">
+      <div class="absolute inset-0 overflow-hidden pointer-events-none"><div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl"></div></div>
+      <div class="relative">
+        <span class="inline-flex items-center gap-2 bg-green-500/10 text-green-400 border border-green-500/20 text-sm font-semibold px-4 py-2 rounded-full mb-6"><span class="w-2 h-2 bg-green-400 rounded-full"></span>Приём заявок открыт</span>
+        <h2 class="text-4xl md:text-5xl font-black mb-4">Готов зарабатывать<br>вместе с WinWinBot?</h2>
+        <p class="text-gray-400 max-w-md mx-auto mb-8">Заполни анкету — менеджер активирует твой партнёрский кабинет</p>
+        <a href="#form" class="gradient-bg text-white font-bold text-lg px-12 py-4 rounded-2xl hover:opacity-90 transition hover:scale-105 shadow-2xl shadow-violet-500/30 inline-block">Стать партнёром сейчас</a>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+          <div><div class="text-2xl font-black gradient-text">до 35%</div><div class="text-xs text-gray-500">с каждой оплаты</div></div>
+          <div><div class="text-2xl font-black gradient-text">+10%</div><div class="text-xs text-gray-500">второй уровень</div></div>
+          <div><div class="text-2xl font-black gradient-text">белые</div><div class="text-xs text-gray-500">выплаты</div></div>
+          <div><div class="text-2xl font-black gradient-text">бесплатно</div><div class="text-xs text-gray-500">регистрация</div></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="form-section" id="form">
-  <div class="container">
-    <div class="form-box">
-      <h3 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;text-align:center">Заявка на участие</h3>
-      <p style="text-align:center;color:var(--muted);font-size:14px;margin-bottom:28px">После регистрации — ссылка, промо-материалы и менеджер</p>
+<!-- ФОРМА -->
+<section class="pb-24 px-6" id="form">
+  <div class="max-w-2xl mx-auto">
+    <div class="glass rounded-3xl p-10 border border-white/10">
+      <h3 class="text-2xl font-black text-center mb-2">Заявка на участие</h3>
+      <p class="text-center text-gray-400 text-sm mb-8">После регистрации — ссылка, промо-материалы и персональный менеджер</p>
       <form id="partner-form">
-        <div class="form-grid">
-          <div class="fg"><label>Имя</label><input type="text" placeholder="Иван" required></div>
-          <div class="fg"><label>Email</label><input type="email" placeholder="ivan@mail.ru" required></div>
-          <div class="fg"><label>Telegram / Телефон</label><input type="text" placeholder="@username или +7..." required></div>
-          <div class="fg"><label>Тип деятельности</label>
-            <select required>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400">Имя</label>
+            <input type="text" placeholder="Иван" required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/60 transition">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400">Email</label>
+            <input type="email" placeholder="ivan@mail.ru" required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/60 transition">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400">Telegram / Телефон</label>
+            <input type="text" placeholder="@username или +7..." required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/60 transition">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400">Тип деятельности</label>
+            <select required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/60 transition">
               <option value="">Выбери...</option>
               <option>Интегратор / Агентство</option>
               <option>Блогер / Онлайн-школа</option>
@@ -564,39 +460,35 @@ footer{padding:36px 0;border-top:1px solid var(--border);text-align:center;color
               <option>Другое</option>
             </select>
           </div>
-          <div class="fg full"><label>Планируемое количество клиентов в месяц</label>
-            <select>
+          <div class="col-span-2 flex flex-col gap-1.5">
+            <label class="text-xs font-semibold text-gray-400">Планируемое количество клиентов в месяц</label>
+            <select class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-violet-500/60 transition">
               <option>до 10</option><option>10 – 50</option><option>51 – 100</option><option>100+</option>
             </select>
           </div>
         </div>
-        <div style="text-align:center;margin-top:22px">
-          <button type="submit" class="btn btn-primary btn-lg" style="width:100%">Отправить заявку →</button>
-          <p style="margin-top:10px;font-size:12px;color:var(--faint)">Нажимая кнопку, ты соглашаешься с условиями партнёрской программы</p>
-        </div>
+        <button type="submit" class="w-full gradient-bg text-white font-bold text-lg py-4 rounded-2xl hover:opacity-90 transition hover:scale-[1.02] shadow-2xl shadow-violet-500/30 mt-2">Отправить заявку →</button>
+        <p class="text-center text-xs text-gray-600 mt-3">Нажимая кнопку, ты соглашаешься с условиями партнёрской программы</p>
       </form>
-      <div class="form-after" id="form-after" style="display:none">
-        <div class="af-step"><div class="af-num">1</div><h5>Письмо на почте</h5><p>Проверь папку спам</p></div>
-        <div class="af-step"><div class="af-num">2</div><h5>Telegram-канал</h5><p>Промо и инструкции</p></div>
-        <div class="af-step"><div class="af-num">3</div><h5>Первые выплаты</h5><p>С каждой оплаты реферала</p></div>
+      <div id="form-after" class="hidden mt-6 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+        <div class="text-center"><div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-sm font-bold mx-auto mb-2">1</div><h5 class="text-sm font-semibold mb-1">Письмо на почте</h5><p class="text-xs text-gray-500">Проверь папку спам</p></div>
+        <div class="text-center"><div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-sm font-bold mx-auto mb-2">2</div><h5 class="text-sm font-semibold mb-1">Telegram-канал</h5><p class="text-xs text-gray-500">Промо и инструкции</p></div>
+        <div class="text-center"><div class="w-8 h-8 gradient-bg rounded-full flex items-center justify-center text-sm font-bold mx-auto mb-2">3</div><h5 class="text-sm font-semibold mb-1">Первые выплаты</h5><p class="text-xs text-gray-500">С каждой оплаты реферала</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="container">
-    <p>© 2024 WinWinBot · Партнёрская программа · Выплаты на ООО / ИП / Самозанятых</p>
-  </div>
+<footer class="border-t border-white/10 py-8 text-center text-gray-600 text-sm">
+  <div class="max-w-6xl mx-auto px-6">© 2024 WinWinBot · Партнёрская программа · Выплаты на ООО / ИП / Самозанятых</div>
 </footer>
 
 <script>
-// CALCULATOR
-var tariff = 5000;
+var tariff=5000;
 function getLv(n){
-  if(n>=20) return {name:'🏆 ТОП-ПАРТНЁР',desc:'20+ рефералов · 35% + 10%',r1:.35,r2:.10};
-  if(n>=10) return {name:'🔵 ПРОДВИНУТЫЙ',desc:'10–19 рефералов · 30% + 10%',r1:.30,r2:.10};
-  return {name:'🟢 СТАРТ',desc:'1–9 рефералов · 25%',r1:.25,r2:0};
+  if(n>=20)return{name:'🏆 ТОП-ПАРТНЁР',desc:'20+ рефералов · 35% + 10%',r1:.35,r2:.10};
+  if(n>=10)return{name:'🔵 ПРОДВИНУТЫЙ',desc:'10–19 рефералов · 30% + 10%',r1:.30,r2:.10};
+  return{name:'🟢 СТАРТ',desc:'1–9 рефералов · 25%',r1:.25,r2:0};
 }
 function fmt(n){return n.toLocaleString('ru-RU')+' ₽';}
 function calc(){
@@ -617,19 +509,23 @@ function calc(){
   var tot=m1+m2;
   document.getElementById('r-l1').textContent=fmt(m1);
   document.getElementById('r-l2').textContent=lv.r2>0?'~'+fmt(m2):'Доступно с ур. ПРОДВИНУТЫЙ';
-  document.getElementById('r-l2').style.color=lv.r2>0?'#4ade80':'var(--faint)';
+  document.getElementById('r-l2').style.color=lv.r2>0?'#4ade80':'rgba(255,255,255,0.2)';
   document.getElementById('r-yr').textContent=fmt(tot*12);
   document.getElementById('r-tot').textContent=fmt(tot);
 }
 document.getElementById('c-range').addEventListener('input',calc);
 document.getElementById('t-btns').addEventListener('click',function(e){
   var b=e.target.closest('.t-btn');if(!b)return;
-  document.querySelectorAll('.t-btn').forEach(function(x){x.classList.remove('active');});
-  b.classList.add('active');tariff=parseInt(b.dataset.v);calc();
+  document.querySelectorAll('.t-btn').forEach(function(x){
+    x.classList.remove('border-violet-500/50','bg-violet-500/10','text-white');
+    x.classList.add('border-white/10','text-gray-400');
+  });
+  b.classList.add('border-violet-500/50','bg-violet-500/10','text-white');
+  b.classList.remove('border-white/10','text-gray-400');
+  tariff=parseInt(b.dataset.v);calc();
 });
 calc();
 
-// FAQ
 document.getElementById('faq-list').addEventListener('click',function(e){
   var q=e.target.closest('.faq-q');if(!q)return;
   var item=q.parentElement;
@@ -638,14 +534,13 @@ document.getElementById('faq-list').addEventListener('click',function(e){
   if(!open)item.classList.add('open');
 });
 
-// FORM
 document.getElementById('partner-form').addEventListener('submit',function(e){
   e.preventDefault();
-  this.innerHTML='<div style="text-align:center;padding:24px"><div style="font-size:2.5rem;margin-bottom:12px">🎉</div><h3 style="margin-bottom:8px">Заявка отправлена!</h3><p style="color:var(--muted)">Менеджер свяжется в течение 24 часов</p></div>';
-  document.getElementById('form-after').style.display='grid';
+  this.innerHTML='<div class="text-center py-8"><div class="text-5xl mb-4">🎉</div><h3 class="text-xl font-bold mb-2">Заявка отправлена!</h3><p class="text-gray-400">Менеджер свяжется в течение 24 часов</p></div>';
+  var fa=document.getElementById('form-after');
+  fa.classList.remove('hidden');fa.classList.add('grid');
 });
 
-// SMOOTH SCROLL
 document.querySelectorAll('a[href^="#"]').forEach(function(a){
   a.addEventListener('click',function(e){
     e.preventDefault();
